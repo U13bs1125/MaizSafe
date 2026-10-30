@@ -29,6 +29,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Install MaizSafe package
+        run: |
+          pip install .
+
+      - name: Verify package import
+        run: |
+          python -c "from ews.api.main import app; print(app.title)"
+
       - name: Run tests
         run: |
           python -m pytest
@@ -53,3 +61,4 @@ jobs:
         with:
           app-name: maizsafe-api
           package: .
+
