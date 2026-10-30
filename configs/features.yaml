@@ -1,0 +1,16 @@
+feature_groups:
+  agronomic:
+    enabled: true
+    columns: ['Region', 'Crop',  'Soil', 'Tillage','Fertilizertype', 'Harvestdate', 'Seedpreparation', 'Sowingdate','Previouscrop']
+  climate:
+    enabled: true
+    columns: []
+  soil:
+    enabled: true
+    columns: []
+  risk_indices:
+    enabled: true
+    columns: []
+  all:
+    enabled: true
+    groups: [agronomic, climate, soil, risk_indices]

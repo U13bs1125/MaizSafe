@@ -1,0 +1,11 @@
+__pycache__
+*.pyc
+venv
+venv310
+.git
+.github
+data
+artifacts
+mlruns
+tests
+notebooks

@@ -1,0 +1,16 @@
+pandas
+numpy
+scikit-learn
+xgboost
+imbalanced-learn
+mlflow
+pyyaml
+python-dotenv
+joblib
+fastapi
+uvicorn[standard]
+pydantic
+pytest
+pytest-cov
+ruff
+httpx

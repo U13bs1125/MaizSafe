@@ -1,0 +1,28 @@
+project:
+  name: mycotoxin-ews
+  version: "0.1.0"
+  random_state: 42
+
+data:
+  input_path: data/raw/maize_data.csv
+  targets: [Afla, Fum]
+
+training:
+  test_size: 0.20
+  cv_folds: 3
+  scoring: f1
+
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: mycotoxin-ews
+
+artifacts:
+  root: artifacts
+  models: artifacts/models
+  metrics: artifacts/metrics
+  figures: artifacts/figures
+  reports: artifacts/reports
+
+api:
+  title: MaizSafe Mycotoxin Early Warning System API
+  version: "0.1.0"

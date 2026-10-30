@@ -1,0 +1,10 @@
+targets:
+  Afla:
+    enabled: false
+    threshold: 5
+    unit: ppb
+  Fum:
+    enabled: false
+    threshold: 2000
+    unit: ppb
+
