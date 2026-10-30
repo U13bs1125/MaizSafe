@@ -8,17 +8,25 @@ def test_health():
     assert response.status_code == 200
     assert response.json()["status"] == "healthy"
 
+
 def test_prediction():
     response = client.post("/predict", json={
-        "region":"Kaduna",
-        "crop":"maize",
-        "temperature":30,
-        "precipitation":80,
-        "humidity":78,
-        "soil_ph":6.0,
+        "region": "Kaduna",
+        "crop": "maize",
+        "soil_type": "loamy",
+        "tillage": "conventional",
+        "fertilizer_type": "organic",
+        "harvest_date": "2025-09-15",
+        "sowing_date": "2025-05-15",
+        "seed_preparation": "treated",
+        "previous_crop_planted": "maize"
     })
-    assert response.status_code == 200
+
+    assert response.status_code == 200, response.text
+
     body = response.json()
+
     assert "aflatoxin" in body
     assert "recommendations" in body
+    assert "drivers" in body
     assert 0 <= body["aflatoxin"]["probability"] <= 1
