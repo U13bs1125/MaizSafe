@@ -10,7 +10,3 @@ joblib
 fastapi
 uvicorn[standard]
 pydantic
-pytest
-pytest-cov
-ruff
-httpx
