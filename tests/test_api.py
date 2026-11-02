@@ -14,11 +14,11 @@ def test_prediction():
         "region": "Kaduna",
         "crop": "maize",
         "soil_type": "loamy",
-        "tillage": "conventional",
-        "fertilizer_type": "organic",
+        "tillage": "notillage",
+        "fertilizer_type": "commercial",
         "harvest_date": "2025-09-15",
         "sowing_date": "2025-05-15",
-        "seed_preparation": "treated",
+        "seed_preparation": "waterwash",
         "previous_crop_planted": "maize"
     })
 
