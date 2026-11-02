@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -5,33 +6,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MaizSafe Advisory</title>
 </head>
-
 <body>
 
 <h1>Understand your MaizSafe result</h1>
 
-<p>Select the crop stage for this assessment.</p>
+<p>
+MaizSafe is preparing an explanation using your submitted
+farm information and model prediction.
+</p>
 
-<select id="stage">
-    <option value="planting">Planting</option>
-    <option value="vegetative">Vegetative</option>
-    <option value="flowering">Flowering</option>
-    <option value="maturity">Maturity</option>
-    <option value="harvested">Harvested</option>
-    <option value="unknown">Unknown</option>
-</select>
-
-<button id="ask">Explain my result</button>
-
-<div id="answer">
-    Your explanation will appear here.
+<div id="answer" aria-live="polite">
+    Generating your explanation...
 </div>
 
+<button id="retry" type="button" hidden>
+    Try again
+</button>
+
+<a href="/">Back to assessment</a>
+
 <script>
+const answer = document.getElementById("answer");
+const retry = document.getElementById("retry");
 
-document.getElementById("ask").addEventListener("click", async () => {
+async function generateAdvisory() {
 
-    const answer = document.getElementById("answer");
+    retry.hidden = true;
+    answer.textContent = "Generating your explanation...";
 
     const stored = sessionStorage.getItem(
         "maizsafe_assessment_inputs"
@@ -43,44 +44,40 @@ document.getElementById("ask").addEventListener("click", async () => {
         return;
     }
 
-    const assessment = JSON.parse(stored);
-
-    assessment.crop_stage =
-        document.getElementById("stage").value;
-
-    answer.textContent = "Preparing your explanation...";
-
     try {
+        const assessment = JSON.parse(stored);
+
 
         const response = await fetch("/advisory", {
             method: "POST",
-
             headers: {
                 "Content-Type": "application/json"
             },
-
-            body: JSON.stringify({
-                assessment: assessment
-            })
+            body: JSON.stringify({ assessment })
         });
 
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.detail || "Advisory failed");
+            throw new Error(
+                data.detail || "Advisory generation failed."
+            );
         }
 
         answer.textContent = data.explanation;
 
     } catch (error) {
-
         answer.textContent =
             "Unable to generate advisory: " + error.message;
 
+        retry.hidden = false;
     }
+}
 
-});
+retry.addEventListener("click", generateAdvisory);
 
+// Generate automatically when this page opens.
+generateAdvisory();
 </script>
 
 </body>

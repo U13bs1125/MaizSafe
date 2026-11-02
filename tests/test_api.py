@@ -5,19 +5,25 @@ from ews.api.main import app
 client = TestClient(app)
 
 
-# Shared test input
-assessment_data = {
-    "region": "Kaduna",
+# Inputs required for the ML prediction model
+prediction_data = {
+    "region": "kaduna",
     "crop": "maize",
-    "latitude": 10.5105,
-    "longitude": 7.4165,
     "soil_type": "loamy",
     "tillage": "notillage",
     "fertilizer_type": "local/animaldung",
     "harvest_date": "2025-09-15",
     "sowing_date": "2025-05-15",
     "seed_preparation": "waterwash",
-    "previous_crop_planted": "maize",
+    "previous_crop_planted": "maize"
+}
+
+
+# Additional information for the LLM advisory
+advisory_data = {
+    **prediction_data,
+    "latitude": 10.5105,
+    "longitude": 7.4165,
     "crop_stage": "maturity",
     "consent_to_store": False
 }
@@ -33,7 +39,7 @@ def test_health():
 def test_prediction():
     response = client.post(
         "/predict",
-        json=assessment_data
+        json=prediction_data
     )
 
     assert response.status_code == 200, response.text
@@ -53,7 +59,7 @@ def test_llm_advisory():
     response = client.post(
         "/advisory",
         json={
-            "assessment": assessment_data
+            "assessment": advisory_data
         }
     )
 

@@ -84,7 +84,7 @@ def predict_probability(request: PredictionRequest) -> float:
     encoded = pd.get_dummies(
         raw,
         columns=categorical_columns,
-        drop_first=True,
+        drop_first=False,
         dtype=int,
     )
 
@@ -100,6 +100,12 @@ def predict_probability(request: PredictionRequest) -> float:
     matching_features = set(encoded.columns).intersection(
         set(feature_columns)
     )
+
+    logger.info("Expected features: %s", feature_columns)
+    logger.info("Generated features: %s", encoded.columns.tolist())
+    logger.info("Matching features: %s", sorted(matching_features))
+    logger.info("Number of expected features: %d", len(feature_columns))
+    logger.info("Number of matching features: %d", len(matching_features))
 
     if not matching_features:
         raise HTTPException(
