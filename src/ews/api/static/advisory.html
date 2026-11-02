@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaizSafe Advisory</title>
+</head>
+
+<body>
+
+<h1>Understand your MaizSafe result</h1>
+
+<p>Select the crop stage for this assessment.</p>
+
+<select id="stage">
+    <option value="planting">Planting</option>
+    <option value="vegetative">Vegetative</option>
+    <option value="flowering">Flowering</option>
+    <option value="maturity">Maturity</option>
+    <option value="harvested">Harvested</option>
+    <option value="unknown">Unknown</option>
+</select>
+
+<button id="ask">Explain my result</button>
+
+<div id="answer">
+    Your explanation will appear here.
+</div>
+
+<script>
+
+document.getElementById("ask").addEventListener("click", async () => {
+
+    const answer = document.getElementById("answer");
+
+    const stored = sessionStorage.getItem(
+        "maizsafe_assessment_inputs"
+    );
+
+    if (!stored) {
+        answer.textContent =
+            "Please complete an assessment first.";
+        return;
+    }
+
+    const assessment = JSON.parse(stored);
+
+    assessment.crop_stage =
+        document.getElementById("stage").value;
+
+    answer.textContent = "Preparing your explanation...";
+
+    try {
+
+        const response = await fetch("/advisory", {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                assessment: assessment
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Advisory failed");
+        }
+
+        answer.textContent = data.explanation;
+
+    } catch (error) {
+
+        answer.textContent =
+            "Unable to generate advisory: " + error.message;
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

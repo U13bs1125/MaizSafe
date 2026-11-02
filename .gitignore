@@ -28,7 +28,8 @@ logs/
 .ipynb_checkpoints/
 .DS_Store
 Thumbs.db
-
+notebooks/
+artifacts/models/Afla_logistic_regression.joblib
 mlflow.db
 *.zip
 
