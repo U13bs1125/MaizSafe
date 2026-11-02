@@ -20,6 +20,9 @@ dependencies = [
     "fastapi",
     "uvicorn[standard]",
     "pydantic",
+    "azure-identity",
+    "azure-storage-blob",
+    "openai"
 ]
 
 [project.optional-dependencies]
